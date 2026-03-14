@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>NEC Study Tool — Master Electrician Exam Prep</title>
+  <meta name="description" content="NEC code study tool for Massachusetts Master Electrician license exam preparation" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="logo">NEC Study Tool</h1>
+        <p class="subtitle">MA Master Electrician Exam Prep</p>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-view="dashboard" id="nav-dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="quiz" id="nav-quiz">Quiz</button>
+        <button class="nav-btn" data-view="review" id="nav-review">Review Missed</button>
+      </nav>
+    </header>
+
+    <main id="view-dashboard" class="view active">
+      <div class="dashboard">
+        <div class="stats-overview">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Questions Answered</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-correct">0%</span>
+            <span class="stat-label">Overall Accuracy</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-streak">0</span>
+            <span class="stat-label">Current Streak</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-missed">0</span>
+            <span class="stat-label">Missed Questions</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Category Performance</h2>
+        <div class="category-grid" id="category-grid"></div>
+
+        <div class="quick-start">
+          <h2 class="section-title">Start Studying</h2>
+          <div class="start-options">
+            <button class="btn btn-primary btn-lg" id="btn-all-categories">All Categories</button>
+            <button class="btn btn-accent btn-lg" id="btn-weak-areas">Weak Areas Only</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="view-quiz" class="view">
+      <div class="quiz-container">
+        <div id="quiz-setup" class="quiz-setup">
+          <h2 class="section-title">Select Categories</h2>
+          <div class="category-select" id="category-select"></div>
+          <button class="btn btn-primary btn-lg" id="btn-start-quiz">Start Quiz</button>
+        </div>
+
+        <div id="quiz-active" class="quiz-active hidden">
+          <div class="quiz-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-text" id="progress-text">1 / 10</span>
+          </div>
+
+          <div class="question-card" id="question-card">
+            <div class="question-meta">
+              <span class="category-badge" id="q-category"></span>
+              <span class="reference-badge" id="q-reference"></span>
+            </div>
+            <h3 class="question-text" id="q-text"></h3>
+            <div class="options-list" id="q-options"></div>
+          </div>
+
+          <div class="explanation-card hidden" id="explanation-card">
+            <div class="result-indicator" id="result-indicator"></div>
+            <p class="explanation-text" id="explanation-text"></p>
+            <p class="explanation-ref" id="explanation-ref"></p>
+            <button class="btn btn-primary" id="btn-next">Next Question</button>
+          </div>
+        </div>
+
+        <div id="quiz-complete" class="quiz-complete hidden">
+          <h2>Quiz Complete</h2>
+          <div class="quiz-results">
+            <div class="result-score" id="result-score">0/0</div>
+            <div class="result-percent" id="result-percent">0%</div>
+          </div>
+          <div class="quiz-complete-actions">
+            <button class="btn btn-primary" id="btn-new-quiz">New Quiz</button>
+            <button class="btn btn-secondary" id="btn-review-missed">Review Missed</button>
+            <button class="btn btn-secondary" id="btn-back-dash">Back to Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="view-review" class="view">
+      <div class="review-container">
+        <h2 class="section-title">Missed Questions</h2>
+        <p class="review-desc" id="review-desc">Review questions you've answered incorrectly.</p>
+        <div id="missed-list" class="missed-list"></div>
+        <button class="btn btn-accent btn-lg hidden" id="btn-requiz-missed">Re-Quiz All Missed</button>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
